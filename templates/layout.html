@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>examePizzas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        .font-display {
+            font-family: 'Syne', sans-serif;
+        }
+
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #f97316;
+            transition: width .25s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .flash-success {
+            background: #dcfce7;
+            border-left: 4px solid #16a34a;
+            color: #166534;
+        }
+
+        .flash-error {
+            background: #fee2e2;
+            border-left: 4px solid #dc2626;
+            color: #991b1b;
+        }
+    </style>
+</head>
+
+<body class="bg-stone-50 min-h-screen flex flex-col">
+
+    <nav class="bg-gray-950 border-b border-gray-800 px-6 py-3 sticky top-0 z-50">
+        <div class="max-w-screen-xl mx-auto flex items-center justify-between">
+
+            <a href="{{ url_for('index') }}" class="flex items-center gap-3">
+                <span class="font-display text-white text-xl font-bold tracking-tight">
+                    examen<span class="text-orange-400">Pizzas</span>
+                </span>
+            </a>
+
+            <ul class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <li>
+                    <a href="{{ url_for('index') }}"
+                        class="nav-link text-gray-300 hover:text-white transition-colors py-1">
+                        Inicio
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('pedidos.index') }}"
+                        class="nav-link text-gray-300 hover:text-white transition-colors py-1">
+                        Pedidos
+                    </a>
+                </li>
+                <li class="relative group">
+                    <button
+                        class="nav-link text-gray-300 hover:text-white transition-colors py-1 flex items-center gap-1">
+                        Ventas
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+                    <div
+                        class="absolute top-full left-0 mt-2 w-44 bg-gray-900 border border-gray-700 rounded-lg shadow-xl
+                                opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                        <a href="{{ url_for('ventas.por_dia') }}"
+                            class="block px-4 py-2.5 text-sm text-gray-300 hover:text-white hover:bg-gray-800 rounded-t-lg transition-colors">
+                            Por día
+                        </a>
+                        <a href="{{ url_for('ventas.por_mes') }}"
+                            class="block px-4 py-2.5 text-sm text-gray-300 hover:text-white hover:bg-gray-800 rounded-b-lg transition-colors">
+                            Por mes
+                        </a>
+                    </div>
+                </li>
+            </ul>
+
+            <a href="{{ url_for('pedidos.nuevo') }}"
+                class="bg-orange-500 hover:bg-orange-400 text-white text-sm font-semibold px-4 py-2 rounded-lg transition-colors">
+                + Nuevo Pedido
+            </a>
+        </div>
+    </nav>
+
+    {% with messages = get_flashed_messages(with_categories=True) %}
+    {% if messages %}
+    <div class="max-w-screen-xl mx-auto w-full px-6 pt-4">
+        {% for category, message in messages %}
+        <div class="flash-{{ category }} rounded-lg px-4 py-3 mb-2 text-sm font-medium">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+
+    <main class="flex-1 max-w-screen-xl mx-auto w-full px-6 py-8">
+        {% block container %}{% endblock %}
+    </main>
+
+    <footer class="bg-gray-950 border-t border-gray-800 text-center text-xs text-gray-500 py-4">
+        Ricardo Garnica Mejia IDGS801 - examePizzas
+    </footer>
+
+</body>
+
+</html>

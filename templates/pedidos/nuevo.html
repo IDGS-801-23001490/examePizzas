@@ -1,0 +1,216 @@
+{% extends "layout.html" %}
+{% block container %}
+
+<h1 class="font-display text-3xl font-bold text-gray-900 mb-6">Nuevo Pedido</h1>
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+    <div class="lg:col-span-2 space-y-6">
+
+        <div class="bg-white border border-gray-200 rounded-xl shadow-sm p-6">
+            <h2 class="font-display text-lg font-bold text-gray-800 mb-5 pb-2 border-b">
+                Datos del Cliente
+            </h2>
+
+            <form method="POST">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                <input type="hidden" name="action" value="agregar" />
+
+                <div class="grid md:grid-cols-2 gap-5">
+                    <div class="relative z-0 w-full group">
+                        <input type="text" name="nombre" id="nombre" value="{{ cliente_data.nombre or '' }}"
+                            class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 focus:outline-none focus:ring-0 focus:border-orange-500 peer"
+                            placeholder=" " />
+                        <label for="nombre"
+                            class="absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:text-orange-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">
+                            Nombre completo *
+                        </label>
+                    </div>
+
+                    <div class="relative z-0 w-full group">
+                        <input type="text" name="telefono" id="telefono" value="{{ cliente_data.telefono or '' }}"
+                            class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 focus:outline-none focus:ring-0 focus:border-orange-500 peer"
+                            placeholder=" " />
+                        <label for="telefono"
+                            class="absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:text-orange-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">
+                            Telefono *
+                        </label>
+                    </div>
+
+                    <div class="relative z-0 w-full group md:col-span-2">
+                        <input type="text" name="direccion" id="direccion" value="{{ cliente_data.direccion or '' }}"
+                            class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 focus:outline-none focus:ring-0 focus:border-orange-500 peer"
+                            placeholder=" " />
+                        <label for="direccion"
+                            class="absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:text-orange-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">
+                            Direccion *
+                        </label>
+                    </div>
+                </div>
+
+                <div class="mt-6 border-t pt-5">
+                    <h2 class="font-display text-lg font-bold text-gray-800 mb-5">
+                        Agregar Pizza
+                    </h2>
+
+                    <div class="grid md:grid-cols-3 gap-5">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-600 mb-2">Tamano Pizza</label>
+                            <div class="space-y-2">
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="tamano" value="Chica" class="accent-orange-500" checked />
+                                    <span class="text-sm">Chica - <strong>$40</strong></span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="tamano" value="Mediana" class="accent-orange-500" />
+                                    <span class="text-sm">Mediana - <strong>$80</strong></span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="tamano" value="Grande" class="accent-orange-500" />
+                                    <span class="text-sm">Grande - <strong>$120</strong></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-600 mb-2">Ingredientes extra</label>
+                            <div class="space-y-2">
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" name="jamon" value="1" class="accent-orange-500" />
+                                    <span class="text-sm">Jamon - <strong>$10</strong></span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" name="pina" value="1" class="accent-orange-500" />
+                                    <span class="text-sm">Pina - <strong>$10</strong></span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" name="champinones" value="1" class="accent-orange-500" />
+                                    <span class="text-sm">Champinones - <strong>$10</strong></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col gap-3">
+                            <div>
+                                <label for="cantidad" class="block text-sm font-medium text-gray-600 mb-1">Num. de
+                                    pizzas</label>
+                                <input type="number" name="cantidad" id="cantidad" value="1" min="1"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-orange-500 focus:border-orange-500 block w-full p-2.5" />
+                            </div>
+                            <button type="submit"
+                                class="mt-auto bg-orange-500 hover:bg-orange-400 text-white font-semibold text-sm px-5 py-2.5 rounded-lg transition-colors w-full">
+                                Agregar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <div class="bg-white border border-gray-200 rounded-xl shadow-sm p-6">
+            <h2 class="font-display text-lg font-bold text-gray-800 mb-4 pb-2 border-b">
+                Detalle del Pedido
+            </h2>
+
+            {% if carrito %}
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left text-gray-600">
+                    <thead class="text-xs text-gray-500 uppercase bg-gray-50 rounded">
+                        <tr>
+                            <th class="px-4 py-3">Tamano</th>
+                            <th class="px-4 py-3">Ingredientes</th>
+                            <th class="px-4 py-3 text-center">Cant.</th>
+                            <th class="px-4 py-3 text-right">Subtotal</th>
+                            <th class="px-4 py-3 text-center">Quitar</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in carrito %}
+                        <tr class="border-b border-gray-100">
+                            <td class="px-4 py-3 font-medium text-gray-900">{{ item.tamano }}</td>
+                            <td class="px-4 py-3 text-gray-500">{{ item.ingredientes }}</td>
+                            <td class="px-4 py-3 text-center">{{ item.cantidad }}</td>
+                            <td class="px-4 py-3 text-right font-semibold text-orange-600">${{
+                                "%.2f"|format(item.subtotal) }}</td>
+                            <td class="px-4 py-3 text-center">
+                                <form method="POST">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                                    <input type="hidden" name="action" value="quitar" />
+                                    <input type="hidden" name="idx" value="{{ item.id }}" />
+                                    <input type="hidden" name="nombre" value="{{ cliente_data.nombre or '' }}" />
+                                    <input type="hidden" name="telefono" value="{{ cliente_data.telefono or '' }}" />
+                                    <input type="hidden" name="direccion" value="{{ cliente_data.direccion or '' }}" />
+                                    <input type="hidden" name="fecha" value="{{ cliente_data.fecha or '' }}" />
+                                    <button type="submit" class="text-red-500 hover:text-red-700 text-xs font-medium">
+                                        Quitar
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                    <tfoot>
+                        <tr class="bg-orange-50">
+                            <td colspan="3" class="px-4 py-3 font-bold text-gray-800">TOTAL</td>
+                            <td class="px-4 py-3 text-right font-bold text-orange-600 text-base">
+                                ${{ "%.2f"|format(total) }}
+                            </td>
+                            <td></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+            {% else %}
+            <div class="text-center py-8 text-gray-400 text-sm">
+                Aun no has agregado pizzas.
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="space-y-4">
+        <div class="bg-white border border-gray-200 rounded-xl shadow-sm p-6 sticky top-24">
+            <h2 class="font-display text-lg font-bold text-gray-800 mb-4 pb-2 border-b">
+                Resumen
+            </h2>
+
+            <div class="space-y-3 text-sm mb-6">
+                <div class="flex justify-between">
+                    <span class="text-gray-500">Pizzas en carrito</span>
+                    <span class="font-semibold text-gray-800">{{ carrito|length }}</span>
+                </div>
+                <div class="flex justify-between border-t pt-3">
+                    <span class="font-bold text-gray-800">Total</span>
+                    <span class="font-bold text-orange-600 text-lg">${{ "%.2f"|format(total) }}</span>
+                </div>
+            </div>
+
+            <form method="POST">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                <input type="hidden" name="action" value="terminar" />
+                <input type="hidden" name="nombre" value="{{ cliente_data.nombre or '' }}" />
+                <input type="hidden" name="telefono" value="{{ cliente_data.telefono or '' }}" />
+                <input type="hidden" name="direccion" value="{{ cliente_data.direccion or '' }}" />
+
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-500 mb-1">Fecha del pedido *</label>
+                    <input type="date" name="fecha" value="{{ cliente_data.fecha or '' }}"
+                        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-orange-500 focus:border-orange-500 block w-full p-2.5" />
+                </div>
+
+                <button type="submit"
+                    class="w-full bg-gray-900 hover:bg-gray-700 text-white font-bold py-3 rounded-xl transition-colors text-sm {% if not carrito %}opacity-50 cursor-not-allowed{% endif %}"
+                    {% if not carrito %}disabled{% endif %}>
+                    Terminar Pedido
+                </button>
+            </form>
+
+            <a href="{{ url_for('pedidos.index') }}"
+                class="block mt-3 text-center text-sm text-gray-500 hover:text-gray-700 transition-colors">
+                Cancelar
+            </a>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "layout.html" %}
+{% block container %}
+
+<div class="flex items-center justify-between mb-6">
+    <h1 class="font-display text-3xl font-bold text-gray-900">Pedidos registrados</h1>
+    <a href="{{ url_for('pedidos.nuevo') }}"
+        class="bg-orange-500 hover:bg-orange-400 text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition-colors">
+        + Nuevo Pedido
+    </a>
+</div>
+
+<div class="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden">
+    <table class="w-full text-sm text-left text-gray-600">
+        <thead class="text-xs font-semibold text-gray-500 uppercase bg-gray-50 border-b border-gray-200">
+            <tr>
+                <th class="px-6 py-4">Cliente</th>
+                <th class="px-6 py-4">Teléfono</th>
+                <th class="px-6 py-4">Fecha</th>
+                <th class="px-6 py-4 text-right">Total</th>
+                <th class="px-6 py-4 text-center">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in pedidos %}
+            <tr class="border-b border-gray-100 hover:bg-orange-50 transition-colors">
+                <td class="px-6 py-4 font-medium text-gray-900">{{ p.cliente.nombre }}</td>
+                <td class="px-6 py-4">{{ p.cliente.telefono }}</td>
+                <td class="px-6 py-4">{{ p.fecha.strftime('%d/%m/%Y') }}</td>
+                <td class="px-6 py-4 text-right font-semibold text-orange-600">${{ "%.2f"|format(p.total) }}</td>
+                <td class="px-6 py-4 text-center whitespace-nowrap">
+                    <a href="{{ url_for('pedidos.detalles', id_pedido=p.id_pedido) }}"
+                        class="text-yellow-600 hover:text-yellow-800 font-medium mr-3 text-xs">Detalles</a>
+                    <a href="{{ url_for('pedidos.eliminar', id_pedido=p.id_pedido) }}"
+                        class="text-red-500 hover:text-red-700 font-medium text-xs">Eliminar</a>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6" class="px-6 py-16 text-center text-gray-400">
+                    No hay pedidos registrados aún.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends "layout.html" %}
+{% block container %}
+
+<h1 class="font-display text-3xl font-bold text-gray-900 mb-6">Ventas por Día</h1>
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+    <div class="bg-white border border-gray-200 rounded-xl shadow-sm p-6 self-start">
+        <h2 class="font-display text-base font-bold text-gray-700 mb-4">Consultar día</h2>
+        <form method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+            <div class="mb-4">
+                <label class="block text-sm font-medium text-gray-600 mb-1">Día de la semana</label>
+                <select name="dia" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg
+                               focus:ring-orange-500 focus:border-orange-500 block w-full p-2.5">
+                    {% for value, label in form.dia.choices %}
+                    <option value="{{ value }}" {% if form.dia.data==value %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <button type="submit" class="w-full bg-orange-500 hover:bg-orange-400 text-white font-semibold
+                           py-2.5 rounded-lg transition-colors text-sm">
+                Buscar
+            </button>
+        </form>
+    </div>
+
+    <div class="lg:col-span-2">
+        {% if resultados is not none and dia_nombre %}
+        <div class="bg-white border border-gray-200 rounded-xl shadow-sm p-6">
+            <h2 class="font-display text-lg font-bold text-gray-800 mb-1">
+                Ventas del {{ dia_nombre }}
+            </h2>
+            <p class="text-sm text-gray-500 mb-5">{{ resultados|length }} pedido(s) encontrado(s)</p>
+
+            {% if resultados %}
+            <table class="w-full text-sm text-left text-gray-600 mb-4">
+                <thead class="text-xs text-gray-500 uppercase bg-gray-50 rounded">
+                    <tr>
+                        <th class="px-4 py-3">#</th>
+                        <th class="px-4 py-3">Cliente</th>
+                        <th class="px-4 py-3">Fecha</th>
+                        <th class="px-4 py-3 text-right">Total</th>
+                        <th class="px-4 py-3 text-center">Ver</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in resultados %}
+                    <tr class="border-b border-gray-100 hover:bg-orange-50 transition-colors">
+                        <td class="px-4 py-3 font-medium text-gray-900">{{ p.id_pedido }}</td>
+                        <td class="px-4 py-3">{{ p.cliente.nombre }}</td>
+                        <td class="px-4 py-3">{{ p.fecha.strftime('%d/%m/%Y') }}</td>
+                        <td class="px-4 py-3 text-right font-semibold text-orange-600">${{ "%.2f"|format(p.total) }}
+                        </td>
+                        <td class="px-4 py-3 text-center">
+                            <a href="{{ url_for('pedidos.detalles', id_pedido=p.id_pedido) }}"
+                                class="text-blue-600 hover:text-blue-800 text-xs font-medium">Detalles</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <div class="bg-orange-50 rounded-lg p-4 flex justify-between items-center">
+                <span class="font-bold text-gray-800">Total acumulado del día</span>
+                <span class="font-bold text-orange-600 text-xl">${{ "%.2f"|format(total_dia) }}</span>
+            </div>
+            {% else %}
+            <div class="text-center py-8 text-gray-400">
+                No hay ventas registradas para el {{ dia_nombre }}.
+            </div>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+
+</div>
+{% endblock %}

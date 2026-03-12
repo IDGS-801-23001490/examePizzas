@@ -1,0 +1,75 @@
+{% extends "layout.html" %}
+{% block container %}
+
+<div class="max-w-2xl mx-auto">
+
+    <div class="flex items-center gap-3 mb-6">
+        <a href="{{ url_for('pedidos.index') }}" class="text-gray-400 hover:text-gray-600 transition-colors">
+            ← Regresar
+        </a>
+        <h1 class="font-display text-2xl font-bold text-gray-900">
+            Pedido #{{ pedido.id_pedido }}
+        </h1>
+    </div>
+
+    <div class="bg-white border border-gray-200 rounded-xl shadow-sm p-6 mb-5">
+        <h2 class="font-display text-base font-bold text-gray-700 uppercase tracking-wider mb-4">
+            Datos del Cliente
+        </h2>
+        <div class="grid grid-cols-2 gap-4 text-sm">
+            <div>
+                <span class="text-gray-400 block">Nombre</span>
+                <span class="font-medium text-gray-900">{{ pedido.cliente.nombre }}</span>
+            </div>
+            <div>
+                <span class="text-gray-400 block">Teléfono</span>
+                <span class="font-medium text-gray-900">{{ pedido.cliente.telefono }}</span>
+            </div>
+            <div class="col-span-2">
+                <span class="text-gray-400 block">Dirección</span>
+                <span class="font-medium text-gray-900">{{ pedido.cliente.direccion }}</span>
+            </div>
+            <div>
+                <span class="text-gray-400 block">Fecha del pedido</span>
+                <span class="font-medium text-gray-900">{{ pedido.fecha.strftime('%d/%m/%Y') }}</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detalle de pizzas -->
+    <div class="bg-white border border-gray-200 rounded-xl shadow-sm p-6 mb-5">
+        <h2 class="font-display text-base font-bold text-gray-700 uppercase tracking-wider mb-4">
+            Pizzas del Pedido
+        </h2>
+        <table class="w-full text-sm text-left text-gray-600">
+            <thead class="text-xs text-gray-500 uppercase bg-gray-50">
+                <tr>
+                    <th class="px-4 py-3">Tamaño</th>
+                    <th class="px-4 py-3">Ingredientes</th>
+                    <th class="px-4 py-3 text-center">Cant.</th>
+                    <th class="px-4 py-3 text-right">Subtotal</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for d in pedido.detalles %}
+                <tr class="border-b border-gray-100">
+                    <td class="px-4 py-3 font-medium text-gray-900">{{ d.pizza.tamano }}</td>
+                    <td class="px-4 py-3 text-gray-500">{{ d.pizza.ingredientes }}</td>
+                    <td class="px-4 py-3 text-center">{{ d.cantidad }}</td>
+                    <td class="px-4 py-3 text-right font-semibold text-orange-600">${{ "%.2f"|format(d.subtotal) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr class="bg-orange-50">
+                    <td colspan="3" class="px-4 py-3 font-bold text-gray-800">TOTAL</td>
+                    <td class="px-4 py-3 text-right font-bold text-orange-600 text-base">
+                        ${{ "%.2f"|format(pedido.total) }}
+                    </td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+
+</div>
+{% endblock %}

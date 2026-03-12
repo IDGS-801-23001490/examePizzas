@@ -1,0 +1,7 @@
+flask
+flask-sqlalchemy
+flask-wtf
+pymysql
+wtforms
+email-validator
+python-dotenv
